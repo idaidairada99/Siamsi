@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เซียมซีตรุษจีนมหาเฮง 71 ใบ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg-red-dark: #8E0000;
+    --bg-red-light: #C40000;
+    --gold: #FFD700;
+    --gold-dark: #DAA520;
+    --cream: #FFFBE6;
+}
+
+body {
+    /* ใช้ฟอนต์ Mitr เป็นหลัก */
+    font-family: 'Mitr', 'Noto Sans Thai', sans-serif;
+    background: linear-gradient(135deg, var(--bg-red-dark), var(--bg-red-light));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    margin: 0;
+    background-image: url('https://www.transparenttextures.com/patterns/asfalt-dark.png'); 
+    background-blend-mode: multiply;
+}
+
+/* มาสคอต */
+.mascot-container-right, .mascot-container-left {
+    position: fixed;
+    bottom: 30px;
+    z-index: 1000;
+    transition: 0.4s ease-out;
+}
+.mascot-container-right { right: 20px; }
+.mascot-container-left { left: 20px; }
+
+.mascot-img {
+    width: 220px;
+    height: auto;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.4));
+}
+.mirror { transform: scaleX(-1); }
+
+/* การ์ดเซียมซี */
+.card {
+    background: var(--cream);
+    max-width: 500px;
+    width: 100%;
+    border-radius: 25px;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.5), 0 10px 30px rgba(0,0,0,0.3);
+    border: 4px solid var(--gold);
+    overflow: hidden;
+    text-align: center;
+}
+
+.header {
+    background: linear-gradient(to bottom, var(--bg-red-light), var(--bg-red-dark));
+    color: var(--gold);
+    padding: 25px 20px;
+    font-size: 28px; /* ปรับขนาดให้ใหญ่สะใจ */
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.4); /* เพิ่มมิติแบบป้ายมงคล */
+    border-bottom: 3px solid var(--gold-dark);
+}
+
+.content {
+    padding: 40px 30px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.fortune-num { 
+    font-size: 1.8rem; 
+    font-weight: 600; 
+    color: var(--bg-red-dark); 
+    margin-bottom: 10px; 
+}
+
+.fortune-text { 
+    font-size: 1.45rem; 
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 25px; 
+}
+
+.lucky-numbers {
+    background: #FFF5C4;
+    padding: 15px;
+    border-radius: 15px;
+    border: 2px dashed var(--gold-dark);
+    font-size: 1.3rem;
+    color: var(--bg-red-dark);
+}
+
+.btn-shake {
+    font-family: 'Mitr', sans-serif;
+    background: linear-gradient(to bottom, #FF4D4D, #D32F2F);
+    color: var(--gold);
+    border: 3px solid var(--gold);
+    padding: 15px 40px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-bottom: 30px;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.btn-shake:hover {
+    transform: scale(1.05);
+    background: linear-gradient(to bottom, #FF5E5E, #B71C1C);
+}
+
+.shake-anim { animation: shake 0.5s ease-in-out; }
+
+@keyframes shake {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(-6px, 4px) rotate(-3deg); }
+    50% { transform: translate(6px, -4px) rotate(3deg); }
+    75% { transform: translate(-4px, 2px) rotate(-1deg); }
+}
+
+@media (max-width: 768px) {
+    .mascot-img { width: 120px; }
+    .header { font-size: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="mascot-container-left" id="mascot-left">
+    <img src="https://i.ibb.co/4Z61M5TB/a.png" class="mascot-img mirror">
+</div>
+
+<div class="mascot-container-right" id="mascot-right">
+    <img src="https://i.ibb.co/Kp20mQC5/mascot.png" class="mascot-img">
+</div>
+
+<div class="card" id="main-card">
+    <div class="header">🐲 เซียมซีตรุษจีน มหาเฮง 🐲</div>
+    <div class="content" id="display-area">
+        <p style="color:#888; font-size: 1.2rem;">ตั้งจิตอธิษฐาน...<br>แล้วกดปุ่มเพื่อเสี่ยงทาย</p>
+        <div style="font-size:4rem; margin-top: 10px;">🎋</div>
+    </div>
+    <button class="btn-shake" onclick="getFortune()">
+        🧨 เขย่าเซียมซีรับโชค
+    </button>
+</div>
+
+<script>
+const fortunes = [
+{n:1,t:"งานราบรื่น เงินคล่อง โชคพอมี รักสบายใจ",l:"07 38 914"},
+{n:2,t:"งานมีคนช่วย เงินเข้าเรื่อย ๆ โชคจากคนใกล้ รักคุยลงตัว",l:"12 46 705"},
+{n:3,t:"งานเร่งแต่จบ เงินมีรายจ่าย โชคเล็ก ๆ รักอย่าคิดมาก",l:"19 54 268"},
+{n:4,t:"งานมีโอกาสใหม่ เงินเพิ่ม โชคจากการเดินทาง รักมีข่าวดี",l:"23 67 801"},
+{n:5,t:"งานติดเรื่องเอกสาร เงินช้า โชคพอมี รักต้องอดทน",l:"04 31 590"},
+{n:6,t:"งานได้คำชม เงินดีขึ้น โชคจากคำพูด รักหวานขึ้น",l:"16 72 439"},
+{n:7,t:"งานหนักแต่คุ้ม เงินมีเก็บ โชคกลาง ๆ รักให้กำลังใจกัน",l:"28 50 117"},
+{n:8,t:"งานเปลี่ยนแล้วดี เงินหมุนคล่อง โชคจากเลขทาง รักต้องปรับเวลา",l:"09 64 380"},
+{n:9,t:"งานนิ่งแต่มั่นคง เงินพอดี โชคเล็ก ๆ รักอบอุ่น",l:"33 41 706"},
+{n:10,t:"งานมีคู่แข่ง เงินอย่าเสี่ยงมาก โชคพอมี รักระวังคำพูด",l:"25 88 130"},
+{n:11,t:"งานก้าวหน้า เงินได้เพิ่ม โชคเด่นช่วงสั้น รักมีคนสนใจ",l:"06 79 542"},
+{n:12,t:"งานต้องละเอียด เงินรั่วจุกจิก โชคกลาง ๆ รักงอนง่าย",l:"14 37 921"},
+{n:13,t:"งานมีผู้ใหญ่หนุน เงินมีลุ้นก้อน โชคเด่น รักมั่นคง",l:"45 58 204"},
+{n:14,t:"งานล่าช้าเล็กน้อย เงินค่อย ๆ ดี โชคจากของเก่า รักสงบ",l:"20 63 889"},
+{n:15,t:"งานปิดดีลได้ เงินเข้าไว โชคพอมี รักตัดสินใจชัด",l:"11 90 356"},
+{n:16,t:"งานมีโปรเจกต์ใหม่ เงินดีถ้าต่อรอง โชคจากเพื่อนร่วมงาน รักลงตัว",l:"27 52 614"},
+{n:17,t:"งานเดินทางแล้วเฮง เงินได้จากการขยับ โชคจากรถ รักคิดถึงกัน",l:"03 67 148"},
+{n:18,t:"งานแก้ปัญหาได้ เงินได้คืน โชคเล็ก ๆ รักคุยแล้วดี",l:"18 44 701"},
+{n:19,t:"งานอย่าหุนหัน เงินอย่าให้ยืม โชคพอมี รักอย่าเอาชนะ",l:"08 36 957"},
+{n:20,t:"งานสำเร็จตามเป้า เงินมีเก็บ โชคจากเลขซ้ำ รักอบอุ่น",l:"22 49 163"},
+{n:21,t:"งานเริ่มใหม่ดี เงินมีทางออก โชคจากคนไกล รักมีเซอร์ไพรส์",l:"05 73 610"},
+{n:22,t:"งานต้องรอคิว เงินตึงสั้น ๆ โชคจากน้ำ รักคลายกังวล",l:"10 82 447"},
+{n:23,t:"งานเด่นเจรจา เงินมาจากการขาย โชคจากออนไลน์ รักมีคนทัก",l:"31 66 209"},
+{n:24,t:"งานระวังผิดนัด เงินจ่ายเรื่องบ้าน โชคเล็ก ๆ รักต้องฟังกัน",l:"24 40 775"},
+{n:25,t:"งานปิดงานค้าง เงินได้คืน โชคจากเอกสาร รักคืนดี",l:"17 53 284"},
+{n:26,t:"งานมีคนชวนร่วม เงินแบ่งผลประโยชน์ โชคจากเพื่อน รักเริ่มชัด",l:"02 62 918"},
+{n:27,t:"งานเรียนรู้แล้วโต เงินดีจากทักษะ โชคจากผู้ใหญ่ รักค่อย ๆ มา",l:"15 86 332"},
+{n:28,t:"งานมีเกณฑ์ย้าย เงินเปลี่ยนช่องทาง โชคจากทางไกล รักต้องปรับ",l:"29 71 506"},
+{n:29,t:"งานนิ่งมากแต่ดี เงินเก็บได้ โชคกลาง ๆ รักเรียบง่าย",l:"13 57 840"},
+{n:30,t:"งานได้รับการยอมรับ เงินเพิ่ม โชคจากผู้ใหญ่ รักมั่นคง",l:"34 65 121"},
+{n:31,t:"งานมีเรื่องให้แก้ทันที เงินช้า โชคพอมี รักใจเย็น",l:"21 43 990"},
+{n:32,t:"งานมีทีมช่วย เงินคล่อง โชคจากของฝาก รักอบอุ่น",l:"07 32 468"},
+{n:33,t:"งานพุ่งแรง เงินเข้าไว โชคเด่น รักหวานแต่หึงหวง",l:"39 74 115"},
+{n:34,t:"งานต้องแก้เอกสาร เงินช้าแต่ได้ โชคจากเลขบัญชี รักต้องเชื่อใจ",l:"16 83 604"},
+{n:35,t:"งานอย่ารับแทนคนอื่น เงินระวังหนี้ โชคกลาง ๆ รักต้องชัดเจน",l:"26 60 371"},
+{n:36,t:"งานมีข่าวดีฉับพลัน เงินเพิ่ม โชคจากการเดินทาง รักยิ้มได้",l:"09 55 786"},
+{n:37,t:"งานเหนื่อยวันนี้สบายวันหน้า เงินมีเก็บ โชคพอมี รักให้กำลังใจ",l:"48 69 210"},
+{n:38,t:"งานติดรายละเอียด เงินจ่ายจุกจิก โชคเล็ก ๆ รักอย่าจุกจิก",l:"04 58 934"},
+{n:39,t:"งานมีช่องทางใหม่ เงินดีขึ้น โชคจากคนใกล้ รักมีคนเข้ามา",l:"12 77 346"},
+{n:40,t:"งานช้าแต่ชัวร์ เงินค่อย ๆ เพิ่ม โชคจากของเก่า รักสงบ",l:"30 61 508"},
+{n:41,t:"งานมีคู่แข่งแต่ชนะได้ เงินพอหมุน โชคพอมี รักอย่าหวั่นไหว",l:"18 72 659"},
+{n:42,t:"งานผู้ใหญ่เมตตา เงินดีขึ้น โชคเล็ก ๆ รักอบอุ่น",l:"35 54 107"},
+{n:43,t:"งานเปลี่ยนทีมแล้วดี เงินเข้าเรื่อย ๆ โชคกลาง ๆ รักต้องคุย",l:"06 41 823"},
+{n:44,t:"งานได้โอกาสใหญ่ เงินลุ้นก้อน โชคเด่น รักมีข่าวดี",l:"50 88 139"},
+{n:45,t:"งานระวังคำพูด เงินรั่วเพราะช่วยคน โชคพอมี รักงอนง่าย",l:"24 67 402"},
+{n:46,t:"งานขึ้นนำ เงินได้ก้อน โชคเด่นมาก รักลงตัว",l:"51 90 315"},
+{n:47,t:"งานดีแต่ต้องรอบคอบ เงินมีฉุกเฉิน โชคเล็ก ๆ รักให้เวลา",l:"25 73 604"},
+{n:48,t:"งานสำเร็จเพราะทีม เงินมีโบนัส โชคจากผู้หญิง รักอบอุ่น",l:"38 86 170"},
+{n:49,t:"งานได้พักแล้วค่อยลุย เงินพอดี โชคกลาง ๆ รักสบายใจ",l:"01 44 592"},
+{n:50,t:"งานเดินทางแล้วได้ผล เงินดีขึ้น โชคจากถนน รักหายคิดมาก",l:"67 79 208"},
+{n:51,t:"งานมีโอกาสทอง เงินได้ก้อน โชคเด่น รักสมหวัง",l:"69 96 741"},
+{n:52,t:"งานระวังพลาดเล็กน้อย เงินอย่าฟุ่มเฟือย โชคกลาง ๆ รักพูดดี ๆ",l:"56 63 109"},
+{n:53,t:"งานต้องเลือกให้ชัด เงินได้สองทาง โชคพอดี รักต้องตกลง",l:"57 75 884"},
+{n:54,t:"งานปิดจ๊อบไว เงินเข้าไว โชคจากเลขท้าย รักมีรอยยิ้ม",l:"59 95 230"},
+{n:55,t:"งานมีคนเสนอโปรเจกต์ เงินดีถ้าต่อรอง โชคจากเอกสาร รักลงตัว",l:"40 62 517"},
+{n:56,t:"งานมีเรื่องกดดันแต่ผ่าน เงินพอหมุน โชคเล็ก ๆ รักใจเย็น",l:"03 64 776"},
+{n:57,t:"งานค่อย ๆ คลี่คลาย เงินมีทางออก โชคพอมี รักกลับมาดี",l:"47 74 901"},
+{n:58,t:"งานมีคนช่วยดัน เงินคล่อง โชคจากเพื่อน รักจริงใจ",l:"26 82 416"},
+{n:59,t:"งานต้องรอบคอบ เงินช้า โชคจากเลขบ้าน รักต้องอดทน",l:"16 71 503"},
+{n:60,t:"งานนิ่งแต่ปลอดภัย เงินมีเก็บ โชคกลาง ๆ รักสบายใจ",l:"44 60 187"},
+{n:61,t:"งานมีข่าวดีจากผู้ใหญ่ เงินเพิ่ม โชคพอมี รักมั่นคง",l:"45 85 246"},
+{n:62,t:"งานเด่นไอเดีย เงินได้จากฝีมือ โชคจากออนไลน์ รักมีคนทัก",l:"13 39 700"},
+{n:63,t:"งานเร่งด่วนแต่จบ เงินจ่ายก้อน โชคเล็ก ๆ รักอย่าพูดแรง",l:"12 84 355"},
+{n:64,t:"งานคล่องขึ้น เงินเข้าเรื่อย ๆ โชคจากคนใกล้ รักเข้าใจกัน",l:"07 62 918"},
+{n:65,t:"งานมีเกณฑ์เลื่อนขั้น เงินเพิ่มชัด โชคเด่น รักมั่นคง",l:"56 65 407"},
+{n:66,t:"งานนิ่งมากแต่ดี เงินเก็บได้ โชคกลาง ๆ รักเรียบง่าย",l:"06 66 660"},
+{n:67,t:"งานเปลี่ยนแล้วดี เงินหมุนคล่อง โชคจากการเดินทาง รักต้องปรับเวลา",l:"07 70 770"},
+{n:68,t:"งานก้าวหน้า เงินดีขึ้น โชคจากผู้ใหญ่ รักอบอุ่น",l:"15 68 244"},
+{n:69,t:"งานสำเร็จตามหวัง เงินมีเก็บก้อน โชคเด่น รักดีมาก",l:"55 79 559"},
+{n:70,t:"งานระวังเข้าใจผิด เงินอย่าลงทุนเสี่ยง โชคพอมี รักต้องคุย",l:"46 64 120"},
+{n:71,t:"งานเริ่มต้นใหม่สดใส เงินมีทางออก โชคมาแบบฟลุค รักได้คำตอบ",l:"17 71 711"}
+];
+
+function getFortune() {
+    const card = document.getElementById('main-card');
+    const displayArea = document.getElementById('display-area');
+    const mascotLeft = document.getElementById('mascot-left');
+    const mascotRight = document.getElementById('mascot-right');
+
+    card.classList.add('shake-anim');
+    mascotLeft.style.transform = "scale(1.15) translateY(-30px)";
+    mascotRight.style.transform = "scale(1.15) translateY(-30px)";
+
+    setTimeout(() => {
+        card.classList.remove('shake-anim');
+        mascotLeft.style.transform = "scale(1)";
+        mascotRight.style.transform = "scale(1)";
+
+        const randomIndex = Math.floor(Math.random() * fortunes.length);
+        const f = fortunes[randomIndex];
+
+        displayArea.innerHTML = `
+            <div class="fortune-num">ใบที่ ${f.n}</div>
+            <div class="fortune-text">${f.t}</div>
+            <div class="lucky-numbers">
+                เลขนำโชค: <strong>${f.l}</strong>
+            </div>
+        `;
+    }, 500);
+}
+</script>
+
+</body>
+</html>
